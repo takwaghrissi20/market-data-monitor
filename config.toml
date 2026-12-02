@@ -1,0 +1,28 @@
+# Market data monitor configuration.
+# Tickers are Yahoo Finance symbols. Group them by exchange so the right holiday
+# calendar is used (names from pandas_market_calendars: NYSE, XPAR, XLON, ...).
+
+[[universe]]
+exchange = "NYSE"
+tickers = ["SPY", "AAPL", "MSFT", "JPM", "XOM"]
+
+[[universe]]
+exchange = "XPAR"            # Euronext Paris
+tickers = ["TTE.PA", "BNP.PA", "MC.PA"]
+
+[checks]
+lookback_days = 120
+recent_sessions = 5
+missing_sessions_critical = 5
+flat_price_sessions = 3
+rolling_window = 20
+robust_z_threshold = 6.0
+abs_return_threshold = 0.15
+min_volume = 1
+
+[storage]
+db_path = "data/prices.db"
+report_dir = "reports"
+
+[alerts]
+min_severity = "WARNING"     # send alerts for WARNING and CRITICAL
